@@ -22,7 +22,7 @@
 
 ```bash
 git clone https://github.com/CHUKEPC/backup-script.git
-cd backup-utility
+cd backup-script
 chmod +x backup.py
 ```
 
