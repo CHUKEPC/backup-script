@@ -1,24 +1,33 @@
-# Утилита резервного копирования
+# Backup Utility
 
-Простой и мощный инструмент командной строки для создания резервных копий на Python.
+> 🇷🇺 [Русская версия](README_RU.md)
 
-## Возможности
+[![Python 3.6+](https://img.shields.io/badge/python-3.6+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-- 🔄 **Инкрементальное копирование** - Сохраняйте только измененные файлы для экономии времени и места
-- 📦 **Поддержка сжатия** - Сжимайте резервные копии в ZIP архивы
-- 🔄 **Автоматическая ротация** - Храните только N последних резервных копий
-- 🔐 **Проверка целостности** - MD5 хеши для определения изменений в файлах
-- 📝 **Подробное логирование** - Отслеживайте все операции с детальными логами
-- ✨ **Простой CLI** - Удобный интерфейс командной строки
+A simple yet powerful command-line backup utility written in Python.
 
-## Установка
+---
 
-### Требования
+## Features
 
-- Python 3.6 или выше
-- Без внешних зависимостей (использует только стандартную библиотеку)
+- **Incremental Backups** — Only copy changed files to save time and storage space
+- **Compression** — Compress backups into ZIP archives with DEFLATE
+- **Automatic Rotation** — Keep only the N most recent backups
+- **Integrity Verification** — MD5 hash checking to detect file modifications
+- **Detailed Logging** — Track all operations with comprehensive log output
+- **Simple CLI** — Intuitive command-line interface using argparse
 
-### Установка
+---
+
+## Installation
+
+### Requirements
+
+- Python 3.6 or higher
+- No external dependencies (uses only the Python standard library)
+
+### Setup
 
 ```bash
 git clone https://github.com/CHUKEPC/backup-script.git
@@ -26,108 +35,116 @@ cd backup-script
 chmod +x backup.py
 ```
 
-Опционально, добавьте в PATH:
+Optionally, add to your PATH:
 ```bash
 sudo cp backup.py /usr/local/bin/backup
 ```
 
-## Использование
+---
 
-### Создание резервной копии
+## Usage
+
+### Create a Backup
 
 ```bash
-# Резервное копирование файлов или директорий
+# Back up files or directories
 python backup.py backup -s /path/to/folder /path/to/file.txt
 
-# Резервная копия с пользовательским именем
+# Backup with a custom name
 python backup.py backup -s /path/to/data -n my_backup
 
-# Полная резервная копия (не инкрементальная)
+# Full backup (non-incremental)
 python backup.py backup -s /path/to/data --no-incremental
 
-# Несжатая резервная копия
+# Uncompressed backup
 python backup.py backup -s /path/to/data --no-compress
 
-# Пользовательская директория для резервных копий
+# Custom backup destination directory
 python backup.py backup -s /path/to/data -d /backup/location
 ```
 
-### Список резервных копий
+### List Backups
 
 ```bash
 python backup.py list
 ```
 
-Вывод:
+Output:
 ```
-Имя                       Дата                 Тип             Файлов     Размер (МБ)
+Name                      Date                 Type            Files      Size (MB)
 ------------------------------------------------------------------------------------------
-backup_20241223_120000    20241223_120000      инкрементальный 42         125.50
-backup_20241222_180000    20241222_180000      полный          38         110.25
+backup_20241223_120000    20241223_120000      incremental     42         125.50
+backup_20241222_180000    20241222_180000      full            38         110.25
 ```
 
-### Восстановление резервной копии
+### Restore a Backup
 
 ```bash
-# Восстановление в текущую директорию
+# Restore to current directory
 python backup.py restore -n backup_20241223_120000
 
-# Восстановление в указанное место
+# Restore to a specific location
 python backup.py restore -n backup_20241223_120000 -r /restore/path
 ```
 
-### Ротация резервных копий
+### Rotate Backups
 
 ```bash
-# Сохранить только 5 последних резервных копий (по умолчанию)
+# Keep only the 5 most recent backups (default)
 python backup.py rotate
 
-# Сохранить только 3 последних резервных копии
+# Keep only the 3 most recent backups
 python backup.py rotate --keep 3
 ```
 
-## Справочник команд
+---
+
+## Command Reference
 
 ```
-использование: backup.py [-h] [-s SOURCE [SOURCE ...]] [-d DESTINATION] [-n NAME]
-                         [-r RESTORE_PATH] [--no-incremental] [--no-compress]
-                         [--keep KEEP] [--version]
-                         {backup,restore,list,rotate}
+usage: backup.py [-h] [-s SOURCE [SOURCE ...]] [-d DESTINATION] [-n NAME]
+                 [-r RESTORE_PATH] [--no-incremental] [--no-compress]
+                 [--keep KEEP] [--version]
+                 {backup,restore,list,rotate}
 
-позиционные аргументы:
+positional arguments:
   {backup,restore,list,rotate}
-                        Действие для выполнения
+                        Action to perform
 
-опции:
-  -h, --help            показать это справочное сообщение
+options:
+  -h, --help            Show this help message
   -s SOURCE [SOURCE ...], --source SOURCE [SOURCE ...]
-                        Пути для резервного копирования (для действия backup)
+                        Paths to back up (for the backup action)
   -d DESTINATION, --destination DESTINATION
-                        Директория для резервных копий (по умолчанию: backups)
-  -n NAME, --name NAME  Имя резервной копии (для действий backup/restore)
+                        Backup storage directory (default: backups)
+  -n NAME, --name NAME  Backup name (for backup/restore actions)
   -r RESTORE_PATH, --restore-path RESTORE_PATH
-                        Путь для восстановления (по умолчанию: текущая директория)
-  --no-incremental      Отключить инкрементальное копирование (полный бэкап)
-  --no-compress         Отключить сжатие
-  --keep KEEP           Количество резервных копий для сохранения при ротации
-  --version             показать версию программы
+                        Restore destination path (default: current directory)
+  --no-incremental      Disable incremental mode (perform a full backup)
+  --no-compress         Disable ZIP compression
+  --keep KEEP           Number of backups to retain during rotation
+  --version             Show program version
 ```
 
-## Как это работает
+---
 
-1. **Инкрементальное копирование**: Утилита вычисляет MD5 хеши всех файлов и сохраняет их в метаданных. При последующих резервных копиях копируются только файлы с измененными хешами.
+## How It Works
 
-2. **Метаданные**: Вся информация о резервных копиях хранится в `metadata.json` в директории резервных копий, включая хеши файлов, временные метки и количество файлов.
+1. **Incremental Backups**: The utility computes MD5 hashes for every file and stores them in metadata. On subsequent runs, only files whose hashes have changed are copied.
 
-3. **Сжатие**: При включении резервные копии сохраняются как ZIP архивы со сжатием DEFLATE.
+2. **Metadata**: All backup information is persisted in `metadata.json` inside the backup directory, including file hashes, timestamps, and file counts.
 
-4. **Ротация**: Старые резервные копии автоматически удаляются на основе количества сохраняемых копий, освобождая дисковое пространство.
+3. **Compression**: When enabled, backups are saved as ZIP archives with DEFLATE compression.
 
-## Примеры
+4. **Rotation**: Older backups are automatically removed based on the configured retention count, freeing disk space.
 
-### Скрипт для ежедневного резервного копирования
+---
 
-Создайте cron задачу для ежедневных резервных копий:
+## Examples
+
+### Daily Backup Script
+
+Create a cron job for daily backups:
 
 ```bash
 #!/bin/bash
@@ -141,12 +158,12 @@ python /path/to/backup.py backup \
 python /path/to/backup.py rotate --keep 7 -d /backup/daily
 ```
 
-Добавьте в crontab:
+Add to crontab:
 ```
 0 2 * * * /path/to/daily_backup.sh
 ```
 
-### Резервное копирование важных файлов
+### Back Up Important Configuration
 
 ```bash
 python backup.py backup \
@@ -157,42 +174,42 @@ python backup.py backup \
   -n config_backup
 ```
 
-## Структура файлов
+---
+
+## File Structure
 
 ```
 backups/
-├── metadata.json              # Метаданные резервных копий и хеши файлов
-├── backup.log                 # Логи операций
-├── backup_20241223_120000.zip # Сжатая резервная копия
-└── backup_20241222_180000/    # Несжатая резервная копия
+├── metadata.json              # Backup metadata and file hashes
+├── backup.log                 # Operation logs
+├── backup_20241223_120000.zip # Compressed backup
+└── backup_20241222_180000/    # Uncompressed backup
     └── ...
 ```
 
-## Участие в разработке
+---
 
-Вклад в проект приветствуется! Пожалуйста, не стесняйтесь отправлять Pull Request.
+## Contributing
 
-1. Сделайте fork репозитория
-2. Создайте ветку для новой функции (`git checkout -b feature/amazing-feature`)
-3. Закоммитьте изменения (`git commit -m 'Добавить новую функцию'`)
-4. Отправьте в ветку (`git push origin feature/amazing-feature`)
-5. Откройте Pull Request
+Contributions are welcome! Feel free to submit a Pull Request.
 
-## Лицензия
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Этот проект лицензирован под MIT License - см. файл [LICENSE](LICENSE) для деталей.
+## License
 
-## 👤 Автор
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## Author
 
 **CHUKEPC**
 - GitHub: [@CHUKEPC](https://github.com/CHUKEPC)
 - Telegram: [@ArtyomRoyal](https://t.me/ArtyomRoyal)
 
-## Благодарности
+## Acknowledgements
 
-- Вдохновлено rsync и другими инструментами резервного копирования
-- Создано с использованием стандартной библиотеки Python
-
-## Поддержка
-
-Если у вас возникли проблемы или есть вопросы, пожалуйста, [создайте issue](https://github.com/CHUKEPC/backup-script/issues).
+- Inspired by rsync and other backup tools
+- Built entirely with the Python standard library
